@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zippyloafs · kirim card manis</title>
+<meta name="description" content="Bikin card pesan lucu dan kirim lewat link.">
+<meta property="og:title" content="Ada card buat kamu 💌">
+<meta property="og:description" content="Buka linknya untuk baca pesannya.">
+<meta name="theme-color" content="#fbe4ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&family=Quicksand:wght@500;700&family=Pacifico&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="./">zippyloafs<span>♡</span></a><p>a little book, full of love ✨</p></header>
+<div id="deco" aria-hidden="true"></div>
+
+<main id="editor" hidden>
+  <section class="panel">
+    <p id="replyNote" class="note" hidden></p>
+    <h2><b>1</b> Cover depan</h2>
+    <label>Untuk<input id="to" maxlength="40" placeholder="nama dia"></label>
+    <label>Judul<input id="title" maxlength="60" placeholder="Our little book"></label>
+    <div class="upload"><label class="btn">📷 Foto cover<input type="file" accept="image/*" data-photo="p1" class="sr"></label><button type="button" data-remove="p1" hidden>hapus foto</button></div>
+    <h2><b>2</b> Halaman isi</h2>
+    <div class="upload"><label class="btn">🖼️ Foto halaman isi<input type="file" accept="image/*" data-photo="p2" class="sr"></label><button type="button" data-remove="p2" hidden>hapus foto</button></div>
+    <label>Tulisan di bawah foto<input id="cap" maxlength="40" placeholder="favorite memory ♡"></label>
+    <label>Pesan<textarea id="msg" rows="6" maxlength="1200" placeholder="Tulis pesanmu di sini..."></textarea><small id="count"></small></label>
+    <label>Dari<input id="from" maxlength="40" placeholder="nama kamu"></label>
+    <h2><b>3</b> Lagu</h2>
+    <label>Link Spotify<input id="song" inputmode="url" placeholder="https://open.spotify.com/track/..."><small id="songInfo">Di Spotify: Bagikan → Salin link lagu</small></label>
+    <h2><b>4</b> Hias bukunya</h2>
+    <h3>Tema</h3><div id="themes" class="chips"></div>
+    <h3>Background</h3><div id="bgs" class="chips"></div>
+    <h3>Font</h3><div id="fonts" class="chips"></div>
+    <h3>Rata teks</h3><div id="aligns" class="chips"></div>
+    <h3>Stiker</h3><div id="stickers" class="chips stick"></div>
+    <p class="hint">Stiker ditempel di halaman yang dipilih di preview. Geser untuk pindahin, ketuk untuk ubah ukuran atau hapus.</p>
+  </section>
+  <section class="previewWrap" id="pv">
+    <div id="pages" class="row tabs"></div>
+    <div id="preview" class="bookWrap"></div>
+    <div id="previewSong" class="song"></div>
+    <div id="tools" class="row" hidden>
+      <button data-act="small">− kecil</button><button data-act="big">+ besar</button><button data-act="turn">↻ putar</button><button data-act="del">hapus</button>
+    </div>
+    <button id="make" class="primary">Buat link buku 💌</button>
+    <div id="result" hidden>
+      <p id="fileWarn" class="note" hidden>Website ini masih dibuka dari file di perangkatmu, jadi linknya belum bisa dibuka orang lain. Upload dulu ke GitHub Pages ya.</p>
+      <input id="link" readonly aria-label="Link card">
+      <p id="longNote" class="note" hidden>Linknya panjang karena ada foto. Pakai <b>Salin link</b> lalu tempel di chat.</p>
+      <div class="row"><button id="copy" class="primary">Salin link</button><a id="wa" class="btn" target="_blank" rel="noopener">WhatsApp</a><button id="share">Bagikan</button><a id="try" class="btn" target="_blank" rel="noopener">Coba buka</a></div>
+    </div>
+  </section>
+  <a class="jump" href="#pv" id="jump">👀 Preview</a>
+</main>
+
+<main id="reader" hidden>
+  <button id="envelope" class="envelope"><span class="flap"></span><span class="seal">♡</span><span id="envText"></span><em>ketuk untuk membuka</em></button>
+  <div id="opened" hidden>
+    <p id="reInfo" class="note" hidden></p>
+    <div id="shown" class="bookWrap"></div>
+    <div class="row"><button id="flip" class="primary"></button></div>
+    <div id="shownSong" class="song"></div>
+    <div class="row"><button id="reply" class="primary">Balas buku ini 💌</button><button id="fresh">Buat buku baru</button></div>
+  </div>
+</main>
+
+<main id="broken" hidden><p class="note">Link card-nya rusak atau kepotong. Minta pengirimnya salin dan kirim ulang ya.</p><a class="btn" href="./">Buat buku baru</a></main>
+<footer>made with ♡ · zippyloafs</footer>
+<script src="app.js"></script>
+</body>
+</html>
